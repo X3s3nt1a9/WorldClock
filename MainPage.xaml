@@ -1,0 +1,29 @@
+﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:WorldClock"
+             x:Class="WorldClock.MainPage"
+             BackgroundColor="#030712"
+             Shell.NavBarIsVisible="False">
+
+    <VerticalStackLayout Spacing="25" Padding="20" VerticalOptions="Center">
+
+        <Label TextColor="#22C55E" 
+               FontSize="18" 
+               HorizontalOptions="Center" 
+               FontAttributes="Bold"/>
+
+        <!-- Компонент часов с кольцами и тонкими сегментами -->
+        <local:ClockView x:Name="worldClock" 
+                         HeightRequest="320" 
+                         HorizontalOptions="Fill" />
+
+        <!-- Кнопки выбора городов -->
+        <Grid ColumnDefinitions="*,*" RowDefinitions="*,*" ColumnSpacing="12" RowSpacing="12" Padding="10">
+            <Button Text="Мегион (+5)" Clicked="CityClicked" Grid.Row="0" Grid.Column="0" BackgroundColor="#0F172A" TextColor="#4ADE80" BorderColor="#166534" BorderWidth="1" CornerRadius="8"/>
+            <Button Text="Москва (+3)" Clicked="CityClicked" Grid.Row="0" Grid.Column="1" BackgroundColor="#0F172A" TextColor="#4ADE80" BorderColor="#166534" BorderWidth="1" CornerRadius="8"/>
+            <Button Text="Берлин (+1)" Clicked="CityClicked" Grid.Row="1" Grid.Column="0" BackgroundColor="#0F172A" TextColor="#4ADE80" BorderColor="#166534" BorderWidth="1" CornerRadius="8"/>
+            <Button Text="Нью-Йорк (-4)" Clicked="CityClicked" Grid.Row="1" Grid.Column="1" BackgroundColor="#0F172A" TextColor="#4ADE80" BorderColor="#166534" BorderWidth="1" CornerRadius="8"/>
+        </Grid>
+
+    </VerticalStackLayout>
+</ContentPage>

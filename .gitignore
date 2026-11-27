@@ -1,0 +1,16 @@
+# Visual Studio / IDE
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build folders
+bin/
+obj/
+[Bb]in/
+[Oo]bj/
+
+# OS specific
+.DS_Store
+Thumbs.db
