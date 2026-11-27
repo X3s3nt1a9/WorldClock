@@ -27,7 +27,7 @@ jobs:
       run: dotnet restore
 
     - name: Build and Publish Windows App
-      run: dotnet publish WorldClock.csproj -f net8.0-windows10.0.19041.0 -c Release -o ./publish /p:WindowsPackageType=None
+      run: dotnet publish WorldClock.csproj -f net10.0-windows10.0.19041.0 -c Release -o ./publish /p:WindowsPackageType=None
 
     - name: Upload Artifact
       uses: actions/upload-artifact@v4
