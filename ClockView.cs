@@ -57,23 +57,21 @@ namespace WorldClock
             float minDim = Math.Min(dirtyRect.Width, dirtyRect.Height);
             float radius = minDim * 0.45f;
 
-            // Расчет процента заполнения для каждого кольца (0 до 360 градусов)
             float secondProgress = (now.Second + now.Millisecond / 1000f) / 60f * 360f;
             float minuteProgress = (now.Minute + now.Second / 60f) / 60f * 360f;
-            // Для часов берем шкафу на 12 часов (поэтому час % 12)
+
             float hourProgress = ((now.Hour % 12) + now.Minute / 60f) / 12f * 360f;
 
-            DrawClockArc(canvas, centerX, centerY, radius, 8, Color.FromArgb("#022C22"), Color.FromArgb("#0D9488"), hourProgress);       // Часы
-            DrawClockArc(canvas, centerX, centerY, radius - 12, 8, Color.FromArgb("#064E3B"), Color.FromArgb("#10B981"), minuteProgress); // Минуты
-            DrawClockArc(canvas, centerX, centerY, radius - 24, 8, Color.FromArgb("#065F46"), Color.FromArgb("#4ADE80"), secondProgress); // СекундыFromArgb("#4ADE80"), secondProgress);
+            DrawClockArc(canvas, centerX, centerY, radius, 8, Color.FromArgb("#022C22"), Color.FromArgb("#0D9488"), hourProgress);       
+            DrawClockArc(canvas, centerX, centerY, radius - 12, 8, Color.FromArgb("#064E3B"), Color.FromArgb("#10B981"), minuteProgress); 
+            DrawClockArc(canvas, centerX, centerY, radius - 24, 8, Color.FromArgb("#065F46"), Color.FromArgb("#4ADE80"), secondProgress); 
 
-            // Цифровые сегменты по центру
             var off = Color.FromArgb("#062314");
             var on = Color.FromArgb("#4ADE80");
 
             float w = 24;
             float h = 42;
-            float totalWidth = (6 * w) + (5 * 6) + 20;
+            float totalWidth = (6 * w) + (5 * 6) + 32;
             float startX = centerX - (totalWidth / 2);
             float y = centerY - (h / 2);
 
@@ -96,12 +94,10 @@ namespace WorldClock
             }
         }
 
-        // Специальный метод для рисования дуги строго по часовой стрелке, начиная с 12 часов вверх
         private void DrawClockArc(ICanvas canvas, float x, float y, float radius, float strokeWidth, Color trackColor, Color progressColor, float sweepAngle)
         {
             if (radius <= 0) return;
 
-            // 1. Рисуем фоновую полную окружность
             canvas.StrokeColor = trackColor;
             canvas.StrokeSize = strokeWidth;
             canvas.StrokeLineCap = LineCap.Round;
@@ -109,16 +105,12 @@ namespace WorldClock
 
             if (sweepAngle <= 0) return;
 
-            // 2. Рисуем заполненную дугу
             canvas.StrokeColor = progressColor;
             canvas.StrokeSize = strokeWidth;
             canvas.StrokeLineCap = LineCap.Round;
 
             float diameter = radius * 2;
 
-            // В .NET MAUI Graphics: 0 градусов — справа, угол идет против часовой.
-            // Чтобы верх (12 часов) был началом (0 градусов для пользователя), 
-            // а заполнение шло ПО часовой стрелке, стартовый угол = 90, а конечный = 90 - sweepAngle.
             canvas.DrawArc(x - radius, y - radius, diameter, diameter, 90, 90 - sweepAngle, true, false);
         }
 
