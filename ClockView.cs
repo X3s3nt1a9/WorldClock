@@ -69,8 +69,12 @@ namespace WorldClock
             var off = Color.FromArgb("#062314");
             var on = Color.FromArgb("#4ADE80");
 
-            float w = 24;
-            float h = 42;
+            float w = dirtyRect.Width * 0.014f;
+            float h = dirtyRect.Height * 0.15f;
+
+            w = Math.Clamp(w, 15f, 60f);
+            h = Math.Clamp(h, 30f, 110f);
+
             float totalWidth = (6 * w) + (5 * 6) + 32;
             float startX = centerX - (totalWidth / 2);
             float y = centerY - (h / 2);
